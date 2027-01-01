@@ -1,4 +1,4 @@
-// The files of each memory of the console: graphics, program of the board and sound effects.
+// The files of each memory of the console: graphics and sound effects.
 // The same as platform/saturn/tools/assets.py of the port. Only bits are moved: nothing is lost.
 import { join } from './media.js';
 export const be = (v, n) => Uint8Array.from({ length: n }, (_, i) => Math.floor(v / 2 ** (8 * (n - 1 - i))) & 255);
@@ -46,12 +46,10 @@ export function makeAssets(roms, effects, n, expected) {
   const got = { ASSET_BLOCKS: nblocks, ASSET_BLOCK_INDEX: blocks.length, ASSET_SOUND_CART: blocks.length + blockIndex.length,
     ASSET_SOUND_SPLIT: split, ASSET_TILES: ntiles, ASSET_TILE_INDEX: tiles.length };
   for (const [k, v] of Object.entries(expected)) if (got[k] !== v) throw new Error(`The conversion went wrong (${k}). Please report it.`);
-  const total = roms.sound.reduce((a, b) => a + b, 0) & 0xffff;
   return new Map([
     ['CART.BIN', join([blocks, blockIndex, sound.subarray(split)])],
     ['TILES.BIN', join([tiles, tileIndex])],
-    ['MAIN.BIN', roms.main],
-    ['EXTRA.BIN', join([roms.eeprom, be(total, 2), new Uint8Array(2), table])],
+    ['EXTRA.BIN', join([roms.eeprom, table])],
     ['SOUND.BIN', sound.slice(0, split)],
   ]);
 }
