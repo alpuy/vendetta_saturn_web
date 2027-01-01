@@ -1,0 +1,7 @@
+node_modules/
+*.iso
+*.cue
+*.bin
+!data/*.bin
+*.zip
+*.h0

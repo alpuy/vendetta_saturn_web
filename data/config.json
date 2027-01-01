@@ -1,0 +1,136 @@
+{
+ "high": 681608,
+ "constants": {
+  "EV_END": 3,
+  "EV_PAN": 28,
+  "EV_PLAY": 4,
+  "EV_STOP": 9,
+  "EV_VOLUME": 20,
+  "EV_WAIT": 0,
+  "FM_RING": 16384,
+  "FX_ADPCM": 128,
+  "FX_CODES": 128,
+  "FX_HEAD": 8,
+  "FX_IMA": 64,
+  "FX_LOOPS": 1,
+  "FX_MAX_TRIGGERS": 256,
+  "FX_RECORDED": 2,
+  "FX_RING": 4096,
+  "FX_RINGS": 2,
+  "FX_TRIGGER": 16,
+  "SONG_EVENT": 3,
+  "SONG_HEAD": 16,
+  "SONG_TRIGGER": 8,
+  "SOUND_BIN": 303104
+ },
+ "assets": {
+  "ASSET_BLOCKS": 28740,
+  "ASSET_BLOCK_INDEX": 3678720,
+  "ASSET_SOUND_CART": 3744256,
+  "ASSET_SOUND_SPLIT": 206456,
+  "ASSET_TILES": 24181,
+  "ASSET_TILE_INDEX": 773792
+ },
+ "songs": [
+  {
+   "code": 128,
+   "begin": 0.0,
+   "end": 14.931
+  },
+  {
+   "code": 129,
+   "begin": 0.0,
+   "end": 17.21384
+  },
+  {
+   "code": 130,
+   "begin": 7.63453,
+   "end": 30.69622
+  },
+  {
+   "code": 131,
+   "begin": 0.0,
+   "end": 6.83145
+  },
+  {
+   "code": 132,
+   "begin": 1.729,
+   "end": 43.13304
+  },
+  {
+   "code": 133,
+   "begin": 21.38625,
+   "end": 50.19658
+  },
+  {
+   "code": 134,
+   "begin": 7.8914,
+   "end": 66.45754
+  },
+  {
+   "code": 135,
+   "begin": 1.54004,
+   "end": 39.18594
+  },
+  {
+   "code": 136,
+   "begin": 0.001,
+   "end": 58.04327
+  },
+  {
+   "code": 137,
+   "begin": 3.13585,
+   "end": 42.78484
+  },
+  {
+   "code": 138,
+   "begin": 3.98638,
+   "end": 40.96777
+  },
+  {
+   "code": 139,
+   "begin": 7.77105,
+   "end": 47.9604
+  },
+  {
+   "code": 140,
+   "begin": 11.27161,
+   "end": 43.3051
+  },
+  {
+   "code": 141,
+   "begin": 0.0,
+   "end": 4.33942
+  },
+  {
+   "code": 142,
+   "begin": 0.0,
+   "end": 6.44125
+  },
+  {
+   "code": 143,
+   "begin": 0.0,
+   "end": 26.12417
+  },
+  {
+   "code": 144,
+   "begin": 0.58299,
+   "end": 19.94577
+  },
+  {
+   "code": 145,
+   "begin": 0.0,
+   "end": 4.66826
+  },
+  {
+   "code": 146,
+   "begin": 0.0,
+   "end": 25.38326
+  },
+  {
+   "code": 147,
+   "begin": 0.0,
+   "end": 47.53374
+  }
+ ]
+}

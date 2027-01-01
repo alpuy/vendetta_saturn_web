@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendetta for Sega Saturn: make your CD</title>
+<meta name="description" content="Beta port of the 1991 arcade beat 'em up Vendetta (Crime Fighters 2) to the Sega Saturn. Make the CD image in your browser from your own ROMs.">
+<meta property="og:title" content="Vendetta for Sega Saturn (beta)">
+<meta property="og:description" content="Make the CD image in your browser from your own ROMs of the arcade game.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%237a1024'/><path d='M3 4l5 9 5-9' fill='none' stroke='%23ffb02e' stroke-width='2.6'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header>
+  <img class="hero" src="img/title.png" width="608" height="448" alt="Title screen of the game on the Saturn">
+  <div>
+    <p class="beta">Beta</p>
+    <h1>Vendetta for Sega Saturn</h1>
+    <p>The 1991 arcade beat 'em up, also known as Crime Fighters 2, running as a native Saturn program for up to four players. This page makes the CD image from your own ROMs.</p>
+    <p class="private">Everything happens in your browser. Your files are not uploaded.</p>
+  </div>
+</header>
+
+<main>
+  <form id="form">
+    <fieldset>
+      <legend>Your ROMs of the arcade game</legend>
+      <p id="game-help">The ZIP as MAME uses it, or the loose ROM files. It has to be the Japanese 4-player version (<code>vendettan</code>, with the ROM <code>081n01.17c</code>); the page checks it.</p>
+      <p>If you have <code>vendetta.zip</code> and <code>vendettan.zip</code> apart, choose both at once.</p>
+      <label class="drop" id="drop"><input type="file" id="game" multiple aria-describedby="game-help"><span id="game-name">Choose the ROMs, or drop them here</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>Any Saturn disc image you own</legend>
+      <p id="disc-help">A Saturn only starts discs that carry Sega's boot code, which this page can't include. It is the same on every disc: choose the first <code>.bin</code>, <code>.iso</code> or <code>.img</code> file of any game. Only its first 32&nbsp;KB are read.</p>
+      <label class="drop" id="disc-drop"><input type="file" id="disc" aria-describedby="disc-help"><span id="disc-name">Choose a disc image, or drop it here</span></label>
+      <label class="check"><input type="checkbox" id="no-disc"> Continue without it. The CD will not start on a real Saturn, nor on a SAROO.</label>
+    </fieldset>
+    <button id="make" disabled>Make the CD</button>
+    <div id="progress" hidden><progress max="1" value="0" aria-labelledby="status"></progress></div>
+    <p id="status" role="status"></p>
+    <div id="result" hidden>
+      <a id="bin" class="button" download="vendetta.bin">Download vendetta.bin</a>
+      <a id="cue" class="button" download="vendetta.cue">Download vendetta.cue</a>
+      <p>Keep both in the same folder and open the <code>.cue</code>. They contain the data of the game, so please don't share them.</p>
+    </div>
+  </form>
+
+  <section class="shots" aria-label="Screenshots">
+    <img src="img/shot1.png" width="608" height="448" loading="lazy" alt="Four players fighting in stage 1">
+    <img src="img/shot2.png" width="608" height="448" loading="lazy" alt="Fight in a later stage">
+    <img src="img/shot3.png" width="608" height="448" loading="lazy" alt="Another stage of the game">
+  </section>
+
+  <section>
+    <h2>What you need</h2>
+    <p>A <strong>4&nbsp;MB RAM cartridge</strong>, or a SAROO acting as one. Without it the game shows a message and stops. In an emulator, choose the 4&nbsp;MB cartridge in its settings.</p>
+    <h3>With a SAROO</h3>
+    <p>Put both files in a folder of their own inside <code>/SAROO/ISO/</code>, and add these lines at the end of <code>/SAROO/saroocfg.txt</code>. There are two spaces before <code>V1.000</code>:</p>
+    <pre><code>[T-00000G  V1.000]
+exmem_4M</code></pre>
+  </section>
+
+  <section>
+    <h2>Controls</h2>
+    <table>
+      <tr><th scope="row">Start</th><td>Insert a coin</td></tr>
+      <tr><th scope="row">Left or right</th><td>Choose your fighter, after the coin</td></tr>
+      <tr><th scope="row">A or X</th><td>Punch, and confirm</td></tr>
+      <tr><th scope="row">B or Y</th><td>Kick</td></tr>
+      <tr><th scope="row">C</th><td>Punch and kick at once</td></tr>
+    </table>
+    <p>Two players with a pad in each port, and up to four with a multitap. Each one plays a different fighter: Blood, Hawk, Boomer or Sledge.</p>
+  </section>
+
+  <section>
+    <h2>This is a beta</h2>
+    <p>Expect some rough edges. If you try it, please tell us how it runs on your Saturn or emulator, good or bad. If the screen shows an error with a number, include it.</p>
+    <p><a class="button" href="https://github.com/alpuy/vendetta_saturn_web/issues/new/choose">Report a bug</a></p>
+  </section>
+</main>
+<footer>
+  <p>A fan project, not affiliated with Konami or with Sega. The game is not included. <a href="https://github.com/alpuy/vendetta_saturn_web">Source of this page</a></p>
+</footer>
+</body>
+</html>

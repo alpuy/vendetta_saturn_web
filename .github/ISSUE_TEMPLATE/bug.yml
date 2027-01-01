@@ -1,0 +1,25 @@
+name: Bug report
+description: Something went wrong in the game or while making the CD
+labels: [bug]
+body:
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options: [Real Saturn, Emulator, This web page]
+    validations: { required: true }
+  - type: input
+    id: setup
+    attributes:
+      label: Console and disc method, emulator and version, or browser
+      placeholder: "Model 1 NTSC-J with an ODE / Mednafen 1.32 / Firefox 140"
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Stage, how many players, what you were doing. If the screen showed an error, its text and number. Photos and videos help.
+    validations: { required: true }
+  - type: markdown
+    attributes:
+      value: Please don't attach the ROMs or the CD image.
