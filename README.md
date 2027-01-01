@@ -9,7 +9,6 @@ If something goes wrong, please [report it](https://github.com/alpuy/vendetta_sa
 ## What you need
 
 - The ROMs of the **Japanese 4-player version** (MAME set `vendettan`): a ZIP, two ZIPs (`vendetta.zip` and `vendettan.zip`) or the loose files. They are recognised by their contents, not by their names.
-- The image of any Saturn disc you own. Its first 32 KB hold Sega's boot code, which every disc needs to start and which can't be included here.
 - To play: a Saturn with a **4 MB RAM cartridge**, a SAROO, or an emulator set to use that cartridge.
 
 ## With a SAROO
@@ -28,9 +27,10 @@ exmem_4M
 | `js/` | The page: reads the ZIPs, converts the graphics and the music, and writes the CD |
 | `data/engine.wasm` | The sound board of the arcade (Z80, YM2151 and K053260). It runs the sound program of your ROMs to get the music and the sound effects out of them |
 | `data/program.bin` | The Saturn program. It is encrypted with a key that is calculated from the ROMs, so it is useless without them |
+| `data/boot.bin` | The boot code that the console requires, the same on every Saturn disc. It is Sega's, and the same that [libyaul](https://github.com/yaul-org/libyaul) publishes |
 | `data/config.json` | Sizes, and how long each song lasts |
 
-There are no ROMs, no music and no boot code here. The only images of the game are four screenshots.
+There are no ROMs and no music here. The only images of the game are four screenshots.
 
 ## Trying it on your computer
 
@@ -41,7 +41,7 @@ python3 -m http.server
 and open <http://localhost:8000>. The same thing without a browser (Node 20 or newer):
 
 ```
-node tests/build.mjs vendetta.bin my_saturn_disc.bin vendetta.zip
+node tests/build.mjs vendetta.bin vendetta.zip
 ```
 
 ## Credits

@@ -4,34 +4,17 @@ import { join } from './media.js';
 const SECTOR = 2048, RAW = 2352, LOAD = 0x06004000, BOOT = 16 * SECTOR;
 const bytes = s => Uint8Array.from(s, c => c.charCodeAt(0));
 const text = (s, n) => bytes(s.padEnd(n).slice(0, n));
-const ascii = b => String.fromCharCode(...b);
 const le = (v, n) => Array.from({ length: n }, (_, i) => Math.floor(v / 2 ** (8 * i)) & 255);
 const be = (v, n) => le(v, n).reverse();
 const both = (v, n) => [...le(v, n), ...be(v, n)];
 const pad = b => join([b, new Uint8Array((SECTOR - b.length % SECTOR) % SECTOR)]);
 
-// The boot code that every Saturn disc has (the first 32 KB), out of an image of one.
-export function bootCode(d) {
-  if (ascii(d.subarray(16, 31)) === 'SEGA SEGASATURN')      // sectors of 2352
-    d = join(Array.from({ length: 16 }, (_, i) => d.subarray(16 + i * RAW, 16 + i * RAW + SECTOR)));
-  if (ascii(d.subarray(0, 15)) !== 'SEGA SEGASATURN' || d.length < BOOT)
-    throw new Error('That is not the image of a Saturn disc (use its first .bin, .iso or .img file).');
-  return d.slice(0, BOOT);
-}
-
-// Only the security code (100-DFF) and the regions of that disc are used. boot: from bootCode(), or null.
+// boot: data/boot.bin, the security code (D00 bytes) and the names of the eight regions.
 export function makeHeader(boot) {
-  let areas = bytes('JTUBKAEL'), regions = new Uint8Array(0);
-  if (boot) {
-    let n = 0;
-    while (n < 8 && ascii(boot.subarray(0xe00 + 32 * n, 0xe08 + 32 * n)) === '\xa0\x0e\0\tFor ') n++;
-    areas = boot.subarray(0x40, 0x40 + n);
-    regions = boot.subarray(0xe00, 0xe00 + 32 * n);
-  }
   return join([text('SEGA SEGASATURN', 16), text('SEGA TP HOMEBREW', 16), text('T-00000G  V1.000', 16), text('20260101CD-1/1', 16),
-    text(ascii(areas), 16), text('JM', 16), text('VENDETTA', 112), new Uint8Array(16),
+    text('JTUEABLK', 16), text('JM', 16), text('VENDETTA', 112), new Uint8Array(16),
     Uint8Array.from([0x1800, 0, 0, 0, LOAD, 0, 0, 0].flatMap(v => be(v, 4))),
-    boot ? boot.subarray(0x100, 0xe00) : new Uint8Array(0xd00), regions,
+    boot,
     Uint8Array.from([0xd0, 0x01, 0x40, 0x2b, 0, 9, 0, 9, ...be(LOAD, 4)])]);     // jump to the program
 }
 

@@ -10,9 +10,9 @@ export async function openProgram(packed, roms) {
   return inflate(new Uint8Array(plain));
 }
 
-// list: [name, bytes] of what the player chose. assets: { program, engine, config }.
+// list: [name, bytes] of what the player chose. assets: { program, engine, boot, config }.
 // makeSound(engine, roms, jobs, constants, tell) gives a Map of results. step(text, part) tells how it goes.
-export async function buildDisc(list, assets, boot, makeSound, step = () => {}) {
+export async function buildDisc(list, assets, makeSound, step = () => {}) {
   const { config } = assets, n = config.constants;
   await step('Checking the ROMs', 0.02);
   const roms = await findRoms(await readMedia(list));
@@ -30,5 +30,5 @@ export async function buildDisc(list, assets, boot, makeSound, step = () => {}) 
     files.set(`SONG${code.toString(16).toUpperCase()}.BIN`, data);
   }
   await step('Writing the CD', 0.92);
-  return rawSectors(makeIso(makeHeader(boot), files));
+  return rawSectors(makeIso(makeHeader(assets.boot), files));
 }

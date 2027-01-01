@@ -30,12 +30,6 @@
       <p>If you have <code>vendetta.zip</code> and <code>vendettan.zip</code> apart, choose both at once.</p>
       <label class="drop" id="drop"><input type="file" id="game" multiple aria-describedby="game-help"><span id="game-name">Choose the ROMs, or drop them here</span></label>
     </fieldset>
-    <fieldset>
-      <legend>Any Saturn disc image you own</legend>
-      <p id="disc-help">A Saturn only starts discs that carry Sega's boot code, which this page can't include. It is the same on every disc: choose the first <code>.bin</code>, <code>.iso</code> or <code>.img</code> file of any game. Only its first 32&nbsp;KB are read.</p>
-      <label class="drop" id="disc-drop"><input type="file" id="disc" aria-describedby="disc-help"><span id="disc-name">Choose a disc image, or drop it here</span></label>
-      <label class="check"><input type="checkbox" id="no-disc"> Continue without it. The CD will not start on a real Saturn, nor on a SAROO.</label>
-    </fieldset>
     <button id="make" disabled>Make the CD</button>
     <div id="progress" hidden><progress max="1" value="0" aria-labelledby="status"></progress></div>
     <p id="status" role="status"></p>
